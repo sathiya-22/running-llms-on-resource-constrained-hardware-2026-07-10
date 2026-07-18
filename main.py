@@ -45,24 +45,24 @@ def main():
 
     while True:
         try:
-            user_input = input("\n🧑 You: ")
+            user_input = input("\n You: ")
             if user_input.lower().strip() == 'exit':
                 print("Exiting chat. Goodbye!")
                 break
 
             if not user_input.strip():
-                print("🤖 Please enter a non-empty prompt.")
+                print("Please enter a non-empty prompt.")
                 continue
 
             # Send the user's message to the model and get a response
             response = chat.send_message(user_input)
-            print(f"🤖 LLM: {response.text}")
+            print(f" LLM: {response.text}")
 
         except genai.types.BlockedPromptException as e:
-            print(f"🚫 Error: Your prompt was blocked due to safety concerns. Details: {e}", file=sys.stderr)
+            print(f"Error: Your prompt was blocked due to safety concerns. Details: {e}", file=sys.stderr)
             print("Please try rephrasing your prompt.", file=sys.stderr)
         except Exception as e:
-            print(f"❌ An unexpected error occurred during interaction: {e}", file=sys.stderr)
+            print(f"An unexpected error occurred during interaction: {e}", file=sys.stderr)
             print("Please check your network connection or API key validity.", file=sys.stderr)
 
 if __name__ == "__main__":

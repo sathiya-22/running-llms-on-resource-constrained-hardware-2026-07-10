@@ -1,0 +1,1 @@
+- 2026-07-19: iteration 1 (see commit for details)

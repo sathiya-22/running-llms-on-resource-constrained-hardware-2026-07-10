@@ -8,12 +8,8 @@ def main():
     Main function to run the LLM interaction prototype.
     It initializes the model and enters a chat loop.
     """
-    # Ensure the API key is set before proceeding
-    if not settings.api_key:
-        print("Error: GEMINI_API_KEY environment variable not set.", file=sys.stderr)
-        print("Please set it before running the application.", file=sys.stderr)
-        print("Example: export GEMINI_API_KEY='YOUR_API_KEY'", file=sys.stderr)
-        sys.exit(1)
+    # No need to explicitly check settings.api_key here, as it's handled by Pydantic validation in config.py
+    # and sys.exit(1) if missing.
 
     # Configure the Google Generative AI client with the API key
     genai.configure(api_key=settings.api_key)
